@@ -32,7 +32,7 @@ async function Planets() {
     document.getElementById("planets-grid").innerHTML += `
       <div
         class="planet-card bg-slate-800/50 border border-slate-700 rounded-2xl p-4 transition-all cursor-pointer group"
-        data-planet-id="${final.bodies[i].name}"
+        data-planet-id="${final.bodies[i].englishName}"
         onmouseover="this.style.borderColor='#f9731680'"
         onmouseout="this.style.borderColor='#334155'"
       >
@@ -40,11 +40,11 @@ async function Planets() {
           <img
             class="w-20 h-20 object-contain group-hover:scale-110 transition-transform"
             src="${final.bodies[i].image}"
-            alt="${final.bodies[i].name}"
+            alt="${final.bodies[i].englishName}"
           />
         </div>
         <h4 class="font-semibold text-center text-sm">${
-          final.bodies[i].name
+          final.bodies[i].englishName
         }</h4>
         <p class="text-xs text-slate-400 text-center">
           ${(final.bodies[i].semimajorAxis / 149597870.7).toFixed(2)} AU
@@ -52,6 +52,294 @@ async function Planets() {
       </div>
     `;
   }
+  document.getElementById("planet-info").innerHTML = `
+    <div
+              class="xl:col-span-2 bg-slate-800/50 border border-slate-700 rounded-xl md:rounded-2xl p-4 md:p-6 lg:p-8"
+            >
+              <div
+                class="flex flex-col xl:flex-row xl:items-start space-y-4 xl:space-y-0"
+              >
+                <div
+                  class="relative h-48 w-48 md:h-64 md:w-64 shrink-0 mx-auto xl:mr-6"
+                >
+                  <img
+                    id="planet-detail-image"
+                    class="w-full h-full object-contain"
+                    src="${final.bodies[6].image}"
+                    alt="earth planet detailed realistic render with clouds and continents"
+                  />
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between mb-3 md:mb-4">
+                    <h3
+                      id="planet-detail-name"
+                      class="text-2xl md:text-3xl font-space font-bold"
+                    >
+                      ${final.bodies[6].englishName}
+                    </h3>
+                    <button
+                      class="w-10 h-10 bg-slate-700 rounded-lg hover:bg-slate-600 transition-colors"
+                    >
+                      <i class="far fa-heart"></i>
+                    </button>
+                  </div>
+                  <p
+                    id="planet-detail-description"
+                    class="text-slate-300 mb-4 md:mb-6 leading-relaxed text-sm md:text-base"
+                  >
+                    ${final.bodies[6].description}
+                  </p>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 md:gap-4 mt-4">
+                <div class="bg-slate-900/50 rounded-lg p-3 md:p-4">
+                  <p
+                    class="text-xs text-slate-400 mb-1 flex items-center gap-1"
+                  >
+                    <i class="fas fa-ruler text-xs"></i>
+                    <span class="text-xs">Semimajor Axis</span>
+                  </p>
+                  <p
+                    id="planet-distance"
+                    class="text-sm md:text-lg font-semibold"
+                  >
+                    ${(final.bodies[6].semimajorAxis / 1000000).toFixed(1)}M km
+                  </p>
+                </div>
+                <div class="bg-slate-900/50 rounded-lg p-4">
+                  <p
+                    class="text-xs text-slate-400 mb-1 flex items-center gap-1"
+                  >
+                    <i class="fas fa-circle"></i>
+                    Mean Radius
+                  </p>
+                  <p id="planet-radius" class="text-lg font-semibold">
+                    ${final.bodies[6].meanRadius} km
+                  </p>
+                </div>
+                <div class="bg-slate-900/50 rounded-lg p-4">
+                  <p
+                    class="text-xs text-slate-400 mb-1 flex items-center gap-1"
+                  >
+                    <i class="fas fa-weight"></i>
+                    Mass
+                  </p>
+                  <p id="planet-mass" class="text-lg font-semibold">
+                    ${final.bodies[6].mass.massValue} × 10<sup>${
+          final.bodies[6].mass.massExponent
+        }</sup> kg
+                  </p>
+                </div>
+                <div class="bg-slate-900/50 rounded-lg p-4">
+                  <p
+                    class="text-xs text-slate-400 mb-1 flex items-center gap-1"
+                  >
+                    <i class="fas fa-compress"></i>
+                    Density
+                  </p>
+                  <p id="planet-density" class="text-lg font-semibold">
+                    ${final.bodies[6].density} g/cm³
+                  </p>
+                </div>
+                <div class="bg-slate-900/50 rounded-lg p-4">
+                  <p
+                    class="text-xs text-slate-400 mb-1 flex items-center gap-1"
+                  >
+                    <i class="fas fa-sync-alt"></i>
+                    Orbital Period
+                  </p>
+                  <p id="planet-orbital-period" class="text-lg font-semibold">
+                    ${final.bodies[6].sideralOrbit} days
+                  </p>
+                </div>
+                <div class="bg-slate-900/50 rounded-lg p-4">
+                  <p
+                    class="text-xs text-slate-400 mb-1 flex items-center gap-1"
+                  >
+                    <i class="fas fa-redo"></i>
+                    Rotation Period
+                  </p>
+                  <p id="planet-rotation" class="text-lg font-semibold">
+                    ${final.bodies[6].sideralRotation} hours
+                  </p>
+                </div>
+                <div class="bg-slate-900/50 rounded-lg p-4">
+                  <p
+                    class="text-xs text-slate-400 mb-1 flex items-center gap-1"
+                  >
+                    <i class="fas fa-moon"></i>
+                    Moons
+                  </p>
+                  <p id="planet-moons" class="text-lg font-semibold">${
+                    final.bodies[6].moons.length
+                  }</p>
+                </div>
+                <div class="bg-slate-900/50 rounded-lg p-4">
+                  <p
+                    class="text-xs text-slate-400 mb-1 flex items-center gap-1"
+                  >
+                    <i class="fas fa-arrows-alt-v"></i>
+                    Gravity
+                  </p>
+                  <p id="planet-gravity" class="text-lg font-semibold">
+                    ${final.bodies[6].gravity} m/s²
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-6">
+              <div
+                class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6"
+              >
+                <h4 class="font-semibold mb-4 flex items-center">
+                  <i class="fas fa-user-astronaut text-purple-400 mr-2"></i>
+                  Discovery Info
+                </h4>
+                <div class="space-y-3 text-sm">
+                  <div
+                    class="flex justify-between items-center py-2 border-b border-slate-700"
+                  >
+                    <span class="text-slate-400">Discovered By</span>
+                    <span
+                      id="planet-discoverer"
+                      class="font-semibold text-right"
+                      >${final.bodies[6].discoveredBy}</span
+                    >
+                  </div>
+                  <div
+                    class="flex justify-between items-center py-2 border-b border-slate-700"
+                  >
+                    <span class="text-slate-400">Discovery Date</span>
+                    <span id="planet-discovery-date" class="font-semibold"
+                      >${final.bodies[6].discoveryDate}</span
+                    >
+                  </div>
+                  <div
+                    class="flex justify-between items-center py-2 border-b border-slate-700"
+                  >
+                    <span class="text-slate-400">Body Type</span>
+                    <span id="planet-body-type" class="font-semibold"
+                      >${final.bodies[6].bodyType}</span
+                    >
+                  </div>
+                  <div class="flex justify-between items-center py-2">
+                    <span class="text-slate-400">Volume</span>
+                    <span id="planet-volume" class="font-semibold">${
+                      final.bodies[6].vol.volValue
+                    } × 10^${final.bodies[6].vol.volExponent} km³</span>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6"
+              >
+                <h4 class="font-semibold mb-4 flex items-center">
+                  <i class="fas fa-lightbulb text-yellow-400 mr-2"></i>
+                  Quick Facts
+                </h4>
+                <ul id="planet-facts" class="space-y-3 text-sm">
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-400 mt-1 mr-2"></i>
+                    <span class="text-slate-300"
+                      >Mass:${final.bodies[6].mass.massValue}× 10^${
+          final.bodies[6].mass.massExponent
+        } kg</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-400 mt-1 mr-2"></i>
+                    <span class="text-slate-300"
+                      >Surface gravity:${final.bodies[6].gravity} m/s²</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-400 mt-1 mr-2"></i>
+                    <span class="text-slate-300"
+                      >Density:${final.bodies[6].density} g/cm³</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-400 mt-1 mr-2"></i>
+                    <span class="text-slate-300"
+                      >Axial tilt:${final.bodies[6].axialTilt}°</span
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div
+                class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6"
+              >
+                <h4 class="font-semibold mb-4 flex items-center">
+                  <i class="fas fa-satellite text-blue-400 mr-2"></i>
+                  Orbital Characteristics
+                </h4>
+                <div class="space-y-3 text-sm">
+                  <div
+                    class="flex justify-between items-center py-2 border-b border-slate-700"
+                  >
+                    <span class="text-slate-400">Perihelion</span>
+                    <span id="planet-perihelion" class="font-semibold"
+                      >${(final.bodies[6].perihelion / 1000000).toFixed(
+                        1
+                      )}M km</span
+                    >
+                  </div>
+                  <div
+                    class="flex justify-between items-center py-2 border-b border-slate-700"
+                  >
+                    <span class="text-slate-400">Aphelion</span>
+                    <span id="planet-aphelion" class="font-semibold"
+                      >${(final.bodies[6].aphelion / 1000000).toFixed(
+                        1
+                      )}M km</span
+                    >
+                  </div>
+                  <div
+                    class="flex justify-between items-center py-2 border-b border-slate-700"
+                  >
+                    <span class="text-slate-400">Eccentricity</span>
+                    <span id="planet-eccentricity" class="font-semibold"
+                      >${final.bodies[6].eccentricity}</span
+                    >
+                  </div>
+                  <div
+                    class="flex justify-between items-center py-2 border-b border-slate-700"
+                  >
+                    <span class="text-slate-400">Inclination</span>
+                    <span id="planet-inclination" class="font-semibold"
+                      >${final.bodies[6].inclination}°</span
+                    >
+                  </div>
+                  <div
+                    class="flex justify-between items-center py-2 border-b border-slate-700"
+                  >
+                    <span class="text-slate-400">Axial Tilt</span>
+                    <span id="planet-axial-tilt" class="font-semibold"
+                      >${final.bodies[6].axialTilt}°</span
+                    >
+                  </div>
+                  <div
+                    class="flex justify-between items-center py-2 border-b border-slate-700"
+                  >
+                    <span class="text-slate-400">Avg Temperature</span>
+                    <span id="planet-temp" class="font-semibold">${
+                      final.bodies[6].avgTemp
+                    }°C</span>
+                  </div>
+                  <div class="flex justify-between items-center py-2">
+                    <span class="text-slate-400">Escape Velocity</span>
+                    <span id="planet-escape" class="font-semibold"
+                      >${final.bodies[6].escape / 1000} km/s</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <button
+                class="w-full py-3 bg-blue-500 rounded-lg hover:bg-blue-600 transition-colors font-semibold"
+              >
+                <i class="fas fa-book mr-2"></i>Learn More
+              </button>
+            </div>`;
   var planets = document.querySelectorAll(".planet-card");
   for (let i = 0; i < planets.length; i++) {
     if (final.bodies[i].moons == null) {
@@ -61,9 +349,9 @@ async function Planets() {
       .querySelectorAll(".planet-card")
       [i].addEventListener("click", function (e) {
         console.log("Index:", i, final.bodies[i].image);
-        if (final.bodies[i].moons == null) {
-          final.bodies[i].moons = [];
-        }
+        // if (final.bodies[i].moons == null) {
+        //   final.bodies[i].moons = [];
+        // }
         document.getElementById("planet-info").innerHTML = `
     <div
               class="xl:col-span-2 bg-slate-800/50 border border-slate-700 rounded-xl md:rounded-2xl p-4 md:p-6 lg:p-8"
@@ -371,7 +659,7 @@ async function Planets() {
             src="${final.bodies[i].image}">
                           <span
                             class="font-semibold text-sm md:text-base whitespace-nowrap"
-                            >${final.bodies[i].name}</span
+                            >${final.bodies[i].englishName}</span
                           >
                         </div>
                       </td>
